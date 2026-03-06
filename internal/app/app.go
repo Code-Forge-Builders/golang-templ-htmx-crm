@@ -7,8 +7,11 @@ import (
 	"net/http"
 	"os"
 	"os/signal"
+	"rainanDeveloper/golang-templ-htmx-crm/internal/auth"
 	"rainanDeveloper/golang-templ-htmx-crm/internal/config"
+	"rainanDeveloper/golang-templ-htmx-crm/internal/database"
 	"rainanDeveloper/golang-templ-htmx-crm/internal/router"
+	"rainanDeveloper/golang-templ-htmx-crm/internal/user"
 	"syscall"
 	"time"
 
@@ -26,7 +29,20 @@ func New(cfg *config.Config) *App {
 	if err := validator.New().Struct(cfg); err != nil {
 		log.Fatalf("failed to validate config: %v", err)
 	}
+
+	db, err := database.NewDatabase(cfg)
+	if err != nil {
+		log.Fatalf("failed to create database: %v", err)
+	}
+
+	userRepository := user.NewUserRepository(db)
+	userService := user.NewUserService(userRepository)
+	authService := auth.NewAuthService(userService, cfg)
+	authHandler := auth.NewAuthHandler(authService)
+
 	r := router.NewRouter()
+
+	authHandler.RegisterRoutes(r) // Register auth routes
 
 	return &App{
 		Router: r,

@@ -7,9 +7,12 @@ import (
 )
 
 type IAuthHandler interface {
-	Login(c *gin.Context)
-	Logout(c *gin.Context)
-	Register(c *gin.Context)
+	RegisterRoutes(r *gin.Engine)
+	RenderLoginPage(c *gin.Context)
+	RenderRegisterPage(c *gin.Context)
+	HandleLogin(c *gin.Context)
+	HandleLogout(c *gin.Context)
+	HandleRegister(c *gin.Context)
 }
 
 type AuthHandler struct {
@@ -18,6 +21,18 @@ type AuthHandler struct {
 
 func NewAuthHandler(authService IAuthService) *AuthHandler {
 	return &AuthHandler{authService: authService}
+}
+
+func (h *AuthHandler) RegisterRoutes(r *gin.Engine) {
+	r.GET("/login", h.RenderLoginPage)
+	r.POST("/login", h.Login)
+}
+
+func (h *AuthHandler) RenderLoginPage(c *gin.Context) {
+	c.HTML(http.StatusOK, "auth/login.templ", gin.H{})
+}
+
+func (h *AuthHandler) RenderRegisterPage(c *gin.Context) {
 }
 
 func (h *AuthHandler) Login(c *gin.Context) {
