@@ -44,6 +44,9 @@ func New(cfg *config.Config) *App {
 
 	authHandler.RegisterRoutes(r) // Register auth routes
 
+	r.Static("/public", "./web/static")                      // Serve public files
+	r.StaticFile("/favicon.ico", "./web/static/favicon.ico") // Serve favicon.ico
+
 	return &App{
 		Router: r,
 		cfg:    cfg,

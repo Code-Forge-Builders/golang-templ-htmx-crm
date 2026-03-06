@@ -22,3 +22,10 @@ go.work.sum
 
 # Environment files
 .env
+
+# Node modules
+node_modules/
+
+# Build files
+web/static/css/
+web/static/js/

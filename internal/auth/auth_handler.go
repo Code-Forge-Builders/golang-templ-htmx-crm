@@ -2,6 +2,9 @@ package auth
 
 import (
 	"net/http"
+	"rainanDeveloper/golang-templ-htmx-crm/web"
+	"rainanDeveloper/golang-templ-htmx-crm/web/pages/auth"
+	"rainanDeveloper/golang-templ-htmx-crm/web/pages/auth/login_page"
 
 	"github.com/gin-gonic/gin"
 )
@@ -29,7 +32,7 @@ func (h *AuthHandler) RegisterRoutes(r *gin.Engine) {
 }
 
 func (h *AuthHandler) RenderLoginPage(c *gin.Context) {
-	c.HTML(http.StatusOK, "auth/login.templ", gin.H{})
+	web.Render(c, auth.AuthLayout(login_page.Login(), "Login"))
 }
 
 func (h *AuthHandler) RenderRegisterPage(c *gin.Context) {

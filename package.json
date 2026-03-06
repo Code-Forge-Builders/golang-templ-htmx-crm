@@ -1,0 +1,25 @@
+{
+  "name": "golang-templ-htmx-crm",
+  "version": "1.0.0",
+  "description": "Minimal crm made wit golang, templ and htmx and some js",
+  "main": "index.js",
+  "scripts": {
+    "build:css": "npx @tailwindcss/cli -i ./web/styles/input.css -o ./web/static/css/app.css",
+    "watch:css": "npx @tailwindcss/cli -i ./web/styles/input.css -o ./web/static/css/app.css --watch"
+  },
+  "repository": {
+    "type": "git",
+    "url": "none"
+  },
+  "keywords": [
+    "CRM",
+    "Golang",
+    "Nodejs"
+  ],
+  "author": "Rainan Miranda de Jesus <rainan.jesus@pm.me>",
+  "license": "MIT",
+  "dependencies": {
+    "@tailwindcss/cli": "^4.2.1",
+    "tailwindcss": "^4.2.1"
+  }
+}
