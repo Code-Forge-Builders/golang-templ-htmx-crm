@@ -1,0 +1,24 @@
+# Binaries for programs and plugins
+bin/
+*.exe
+*.dll
+*.so
+*.dylib
+*.test
+
+# Output of the go coverage tool, specifically when used with LiteIDE
+*.out
+
+# Go workspace file
+go.work
+go.work.sum
+
+# Go build cache
+*.cache
+
+# IDE/editor folders
+.idea/
+.vscode/
+
+# Environment files
+.env
